@@ -1,0 +1,45 @@
+<h3 class="mb-3">Каталог книг</h3>
+<form class="row g-2 mb-4" method="get" action="/catalog">
+  <div class="col-md-3">
+    <select name="category" class="form-select">
+      <option value="">Все категории</option>
+      <% categories.forEach(function(c){ %>
+        <option value="<%= c.id %>" <%= String(filter.category)===String(c.id)?'selected':'' %>><%= c.name %></option>
+      <% }); %>
+    </select>
+  </div>
+  <div class="col-md-3"><input name="author" class="form-control" placeholder="Автор" value="<%= filter.author||'' %>"></div>
+  <div class="col-md-2"><input name="year" type="number" class="form-control" placeholder="Год" value="<%= filter.year||'' %>"></div>
+  <div class="col-md-2">
+    <select name="sort" class="form-select">
+      <option value="">По названию</option>
+      <option value="author" <%= filter.sort==='author'?'selected':'' %>>По автору</option>
+      <option value="year" <%= filter.sort==='year'?'selected':'' %>>По году</option>
+      <option value="price_asc" <%= filter.sort==='price_asc'?'selected':'' %>>Цена ↑</option>
+      <option value="price_desc" <%= filter.sort==='price_desc'?'selected':'' %>>Цена ↓</option>
+    </select>
+  </div>
+  <div class="col-md-2 d-grid"><button class="btn btn-primary">Показать</button></div>
+</form>
+
+<div class="row g-3">
+  <% if (!books.length) { %><p class="text-muted">Книги не найдены.</p><% } %>
+  <% books.forEach(function(b){ %>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title"><%= b.title %></h5>
+          <div class="text-muted small mb-1"><%= b.author %><%= b.year ? ', ' + b.year : '' %></div>
+          <div class="mb-2">
+            <% if (b.Category) { %><span class="badge text-bg-light"><%= b.Category.name %></span><% } %>
+            <% if (!b.available) { %><span class="badge text-bg-secondary">нет в наличии</span><% } %>
+          </div>
+          <div class="mt-auto">
+            <div class="fw-bold"><%= Number(b.price).toFixed(2) %> ₽ <span class="text-muted small">/ аренда <%= Number(b.rentPrice).toFixed(2) %> ₽</span></div>
+            <a href="/books/<%= b.id %>" class="btn btn-sm btn-outline-primary mt-2">Подробнее</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% }); %>
+</div>

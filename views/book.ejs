@@ -1,0 +1,33 @@
+<a href="/catalog" class="text-decoration-none">← к каталогу</a>
+<div class="row mt-3">
+  <div class="col-md-8">
+    <h3><%= book.title %></h3>
+    <p class="text-muted"><%= book.author %><%= book.year ? ', ' + book.year : '' %>
+      <% if (book.Category) { %> · <span class="badge text-bg-light"><%= book.Category.name %></span><% } %></p>
+    <p>Цена покупки: <strong><%= Number(book.price).toFixed(2) %> ₽</strong><br>
+       Цена аренды: <strong><%= Number(book.rentPrice).toFixed(2) %> ₽</strong><br>
+       Статус: <%= book.available ? 'в наличии' : 'нет в наличии' %></p>
+  </div>
+  <div class="col-md-4">
+    <div class="card"><div class="card-body">
+      <% if (currentUser) { %>
+        <% if (book.available) { %>
+          <form action="/books/<%= book.id %>/buy" method="post" class="mb-3">
+            <button class="btn btn-success w-100">Купить за <%= Number(book.price).toFixed(2) %> ₽</button>
+          </form>
+          <form action="/books/<%= book.id %>/rent" method="post">
+            <label class="form-label">Аренда на срок:</label>
+            <select name="period" class="form-select mb-2">
+              <% Object.keys(periods).forEach(function(k){ %><option value="<%= k %>"><%= periods[k] %></option><% }); %>
+            </select>
+            <button class="btn btn-outline-primary w-100">Арендовать</button>
+          </form>
+        <% } else { %>
+          <div class="alert alert-secondary mb-0">Книга сейчас недоступна.</div>
+        <% } %>
+      <% } else { %>
+        <p class="mb-0"><a href="/login">Войдите</a>, чтобы купить или арендовать.</p>
+      <% } %>
+    </div></div>
+  </div>
+</div>

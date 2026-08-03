@@ -1,0 +1,26 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Управление каталогом</h3>
+  <a href="/admin/books/new" class="btn btn-primary">+ Добавить книгу</a>
+</div>
+<table class="table table-striped align-middle">
+  <thead><tr><th>Название</th><th>Автор</th><th>Категория</th><th>Год</th><th>Цена</th><th>Аренда</th><th>Доступна</th><th></th></tr></thead>
+  <tbody>
+  <% books.forEach(function(b){ %>
+    <tr>
+      <td><%= b.title %></td><td><%= b.author %></td>
+      <td><%= b.Category ? b.Category.name : '—' %></td>
+      <td><%= b.year || '—' %></td>
+      <td><%= Number(b.price).toFixed(2) %> ₽</td>
+      <td><%= Number(b.rentPrice).toFixed(2) %> ₽</td>
+      <td><%= b.available ? 'да' : 'нет' %></td>
+      <td class="text-nowrap">
+        <a href="/admin/books/<%= b.id %>/edit" class="btn btn-sm btn-outline-secondary">Изменить</a>
+        <form action="/admin/books/<%= b.id %>?_method=DELETE" method="post" class="d-inline"
+              onsubmit="return confirm('Удалить книгу?')">
+          <button class="btn btn-sm btn-outline-danger">Удалить</button>
+        </form>
+      </td>
+    </tr>
+  <% }); %>
+  </tbody>
+</table>

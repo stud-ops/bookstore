@@ -1,0 +1,27 @@
+{
+  "name": "bookstore-express",
+  "version": "1.0.0",
+  "description": "Веб-версия книжного магазина (кейс №4): каталог, покупка и аренда книг, интерфейс администратора, автоматические напоминания об окончании аренды.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js",
+    "reminders": "node -e \"require('./services/reminders').runReminders(true).then(()=>process.exit(0))\""
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-flash": "^0.1.1",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-ejs-layouts": "^2.5.1",
+    "express-session": "^1.18.0",
+    "method-override": "^3.0.0",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.9.14",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "sequelize": "^6.37.3",
+    "sqlite3": "^5.1.7"
+  }
+}
